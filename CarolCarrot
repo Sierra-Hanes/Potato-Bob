@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Your Name] — Developer Portfolio</title>
+  <title>Developer Portfolio — GitHub &amp; Codespaces</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #0b1120;
       --surface: #1e293b;
-      --surface-hover: #273549;
+      --surface-alt: #162032;
       --border: #334155;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #38bdf8;
-      --primary-dark: #0284c7;
+      --primary-hover: #0ea5e9;
+      --accent: #818cf8;
       --error: #f87171;
       --success: #4ade80;
     }
@@ -34,18 +35,37 @@
       line-height: 1.6;
     }
 
-    /* Navigation */
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 1rem;
+      background: var(--primary);
+      color: var(--bg);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      border-radius: 0 0 6px 6px;
+      text-decoration: none;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background-color: rgba(15, 23, 42, 0.9);
-      backdrop-filter: blur(8px);
+      z-index: 20;
+      background-color: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     nav {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 1rem 1.5rem;
       display: flex;
@@ -56,10 +76,11 @@
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1.15rem;
+      font-weight: 800;
+      font-size: 1.2rem;
       color: var(--primary);
       text-decoration: none;
+      letter-spacing: -0.02em;
     }
 
     .nav-links {
@@ -75,6 +96,7 @@
       text-decoration: none;
       font-weight: 500;
       font-size: 0.95rem;
+      transition: color 0.2s;
     }
 
     .nav-links a:hover,
@@ -82,15 +104,15 @@
       color: var(--primary);
     }
 
-    /* Layout & Sections */
+    /* Main Container */
     main {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: 1.5rem 1.5rem 4rem;
     }
 
     section {
-      padding: 3rem 0;
+      padding: 3.5rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -99,14 +121,14 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      line-height: 1.2;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
       margin: 0 0 1rem;
     }
 
     h2 {
-      font-size: 1.65rem;
-      margin: 0 0 1rem;
+      font-size: 1.75rem;
+      margin: 0 0 0.75rem;
       color: var(--primary);
     }
 
@@ -116,22 +138,64 @@
     }
 
     /* Hero & About Me */
-    .hero-tag {
+    .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.14);
       color: var(--primary);
-      padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.8rem;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 1rem;
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
       margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.7rem 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
     }
 
     .card {
@@ -139,6 +203,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s, border-color 0.2s;
     }
 
@@ -150,9 +217,10 @@
     .card h3 {
       margin: 0 0 0.5rem;
       font-size: 1.2rem;
+      color: var(--text);
     }
 
-    .skills-list {
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
@@ -161,43 +229,40 @@
       margin: 1rem 0 0;
     }
 
-    .skills-list li {
+    .tag-list li {
       background-color: var(--bg);
       border: 1px solid var(--border);
-      padding: 0.25rem 0.65rem;
+      padding: 0.2rem 0.65rem;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text);
     }
 
-    .project-links {
+    .card-footer {
+      margin-top: 1.25rem;
       display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .btn-link {
-      display: inline-block;
-      padding: 0.45rem 0.9rem;
-      border-radius: 6px;
+    .card-link {
       font-size: 0.9rem;
       font-weight: 600;
-      text-decoration: none;
-      background-color: var(--bg);
       color: var(--primary);
-      border: 1px solid var(--primary);
+      text-decoration: none;
     }
 
-    .btn-link:hover,
-    .btn-link:focus {
-      background-color: var(--primary);
-      color: var(--bg);
+    .card-link:hover,
+    .card-link:focus {
+      text-decoration: underline;
     }
 
     /* Contact Form */
-    .contact-wrapper {
-      max-width: 600px;
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 640px;
     }
 
     .form-group {
@@ -211,441 +276,19 @@
       color: var(--text);
     }
 
+    .required-star {
+      color: var(--error);
+    }
+
     input,
     select,
     textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
+      padding: 0.72rem 0.85rem;
       font-size: 1rem;
       font-family: inherit;
       background-color: var(--surface);
       color: var(--text);
       border: 1.5px solid var(--border);
       border-radius: 6px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
-    }
-
-    input[aria-invalid="true"],
-    select[aria-invalid="true"],
-    textarea[aria-invalid="true"] {
-      border-color: var(--error);
-    }
-
-    .error-msg {
-      display: block;
-      color: var(--error);
-      font-size: 0.875rem;
-      min-height: 1.25rem;
-      margin-top: 0.35rem;
-    }
-
-    button[type="submit"] {
-      width: 100%;
-      padding: 0.85rem;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--bg);
-      background-color: var(--primary);
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    button[type="submit"]:hover {
-      background-color: var(--primary-dark);
-      color: #fff;
-    }
-
-    /* API Result Box */
-    .result-box {
-      margin-top: 1.5rem;
-      padding: 1.25rem;
-      border-radius: 8px;
-      background-color: var(--surface);
-      border-left: 4px solid var(--success);
-      display: none;
-    }
-
-    .result-box.visible {
-      display: block;
-    }
-
-    .result-box.api-error {
-      border-left-color: var(--error);
-    }
-
-    .gh-profile {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .gh-profile img {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid var(--primary);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <nav aria-label="Primary Navigation">
-      <a href="#about" class="brand">&lt;[YourName] /&gt;</a>
-      <ul class="nav-links">
-        <li><a href="#about">About Me</a></li>
-        <li><a href="#projects">GitHub &amp; Codespaces</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ABOUT ME SECTION -->
-    <section id="about">
-      <span class="hero-tag">Web Developer &amp; Student</span>
-      <h1>Hi, I'm [Your Name]. I build accessible, interactive web projects.</h1>
-      <p>
-        I'm passionate about turning ideas into clean, working code. Recently, I've been building
-        web applications using semantic HTML, modern CSS, JavaScript, GitHub version control,
-        and cloud development environments in GitHub Codespaces.
-      </p>
-
-      <div class="about-grid">
-        <div class="card">
-          <h3>My Development Workflow</h3>
-          <p>
-            I use <strong>GitHub</strong> to track changes, manage branches, and document projects,
-            paired with <strong>GitHub Codespaces</strong> for instant cloud-based coding and live previews.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Core Tools &amp; Skills</h3>
-          <ul class="skills-list">
-            <li>Semantic HTML5</li>
-            <li>Responsive CSS</li>
-            <li>JavaScript (ES6+)</li>
-            <li>DOM &amp; Fetch API</li>
-            <li>Git &amp; GitHub</li>
-            <li>GitHub Codespaces</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects">
-      <h2>My Work: GitHub &amp; Codespaces</h2>
-      <p>Here are a few projects I've built and deployed using GitHub repositories and Codespaces.</p>
-
-      <div class="about-grid">
-        <article class="card">
-          <h3>Interactive Portfolio &amp; Contact App</h3>
-          <p>
-            Built in GitHub Codespaces with accessible form controls, custom client-side validation,
-            and live GitHub REST API integration.
-          </p>
-          <ul class="skills-list">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>REST API</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer" class="btn-link">
-              View on GitHub
-            </a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>[Project 2 Title — e.g., Task Tracker]</h3>
-          <p>
-            [Brief description of another assignment or repo you created in Codespaces—what problem
-            it solves and what JavaScript or CSS features you practiced.]
-          </p>
-          <ul class="skills-list">
-            <li>Codespaces</li>
-            <li>DOM Manipulation</li>
-            <li>Git</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/[your-username]" target="_blank" rel="noopener noreferrer" class="btn-link">
-              View Repository
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ACCESSIBLE CONTACT FORM SECTION -->
-    <section id="contact">
-      <h2>Get in Touch</h2>
-      <p>
-        Have a project idea, collaboration, or feedback? Fill out the form below. Enter your GitHub
-        username too, and the form will pull your live GitHub profile card upon submission!
-      </p>
-
-      <div class="contact-wrapper">
-        <form id="contact-form" novalidate>
-          <!-- Field 1: Full Name (text) -->
-          <div class="form-group">
-            <label for="sender-name">Your Name *</label>
-            <input
-              type="text"
-              id="sender-name"
-              name="senderName"
-              autocomplete="name"
-              placeholder="Jane Doe"
-              aria-describedby="sender-name-error"
-              required
-            />
-            <span id="sender-name-error" class="error-msg" aria-live="polite"></span>
-          </div>
-
-          <!-- Field 2: Email Address (email) -->
-          <div class="form-group">
-            <label for="sender-email">Email Address *</label>
-            <input
-              type="email"
-              id="sender-email"
-              name="senderEmail"
-              autocomplete="email"
-              placeholder="jane@example.com"
-              aria-describedby="sender-email-error"
-              required
-            />
-            <span id="sender-email-error" class="error-msg" aria-live="polite"></span>
-          </div>
-
-          <!-- Field 3: GitHub Username (text - used for live GitHub API lookup) -->
-          <div class="form-group">
-            <label for="github-username">Your GitHub Username *</label>
-            <input
-              type="text"
-              id="github-username"
-              name="githubUsername"
-              placeholder="e.g., octocat"
-              aria-describedby="github-username-error"
-              required
-            />
-            <span id="github-username-error" class="error-msg" aria-live="polite"></span>
-          </div>
-
-          <!-- Field 4: Inquiry Topic (select) -->
-          <div class="form-group">
-            <label for="inquiry-topic">Reason for Reaching Out *</label>
-            <select
-              id="inquiry-topic"
-              name="topic"
-              aria-describedby="inquiry-topic-error"
-              required
-            >
-              <option value="">-- Select a topic --</option>
-              <option value="Collaboration">Project Collaboration</option>
-              <option value="Job / Internship">Job or Internship Opportunity</option>
-              <option value="Code Feedback">Feedback on My GitHub Work</option>
-              <option value="General">General Hello</option>
-            </select>
-            <span id="inquiry-topic-error" class="error-msg" aria-live="polite"></span>
-          </div>
-
-          <!-- Field 5: Message (textarea) -->
-          <div class="form-group">
-            <label for="sender-message">Message *</label>
-            <textarea
-              id="sender-message"
-              name="message"
-              rows="4"
-              placeholder="Write your message here (at least 10 characters)..."
-              aria-describedby="sender-message-error"
-              required
-            ></textarea>
-            <span id="sender-message-error" class="error-msg" aria-live="polite"></span>
-          </div>
-
-          <button type="submit">Send Message &amp; Load GitHub Card</button>
-        </form>
-
-        <!-- Dynamic DOM Confirmation + GitHub API Output -->
-        <div id="form-result" class="result-box" role="status" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Built in GitHub Codespaces &bull; Hosted on GitHub &bull; &copy; 2026 [Your Name]
-  </footer>
-
-  <script>
-    const contactForm = document.getElementById("contact-form");
-    const nameInput = document.getElementById("sender-name");
-    const emailInput = document.getElementById("sender-email");
-    const githubInput = document.getElementById("github-username");
-    const topicSelect = document.getElementById("inquiry-topic");
-    const messageInput = document.getElementById("sender-message");
-    const resultBox = document.getElementById("form-result");
-
-    // Helper: Display or clear error messages in the DOM and update aria-invalid
-    function setFieldError(field, errorMessage) {
-      const errorSpan = document.getElementById(`${field.id}-error`);
-      errorSpan.textContent = errorMessage;
-      field.setAttribute("aria-invalid", errorMessage ? "true" : "false");
-    }
-
-    // Automatically clear error messages as soon as the user starts fixing a field
-    [nameInput, emailInput, githubInput, messageInput].forEach((field) => {
-      field.addEventListener("input", () => {
-        if (field.getAttribute("aria-invalid") === "true") {
-          setFieldError(field, "");
-        }
-      });
-    });
-
-    topicSelect.addEventListener("change", () => {
-      if (topicSelect.getAttribute("aria-invalid") === "true") {
-        setFieldError(topicSelect, "");
-      }
-    });
-
-    // Validate empty fields and format rules
-    function validateContactForm() {
-      let isValid = true;
-
-      // 1. Name (Required)
-      if (nameInput.value.trim() === "") {
-        setFieldError(nameInput, "Please enter your name.");
-        isValid = false;
-      } else {
-        setFieldError(nameInput, "");
-      }
-
-      // 2. Email (Required + Format check)
-      const emailVal = emailInput.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (emailVal === "") {
-        setFieldError(emailInput, "Please enter your email address.");
-        isValid = false;
-      } else if (!emailPattern.test(emailVal)) {
-        setFieldError(emailInput, "Please enter a valid email address containing '@' (e.g., name@domain.com).");
-        isValid = false;
-      } else {
-        setFieldError(emailInput, "");
-      }
-
-      // 3. GitHub Username (Required + GitHub username character format)
-      const ghVal = githubInput.value.trim();
-      const ghPattern = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
-      if (ghVal === "") {
-        setFieldError(githubInput, "Please enter a GitHub username.");
-        isValid = false;
-      } else if (!ghPattern.test(ghVal)) {
-        setFieldError(githubInput, "GitHub usernames may only contain letters, numbers, or single hyphens.");
-        isValid = false;
-      } else {
-        setFieldError(githubInput, "");
-      }
-
-      // 4. Inquiry Topic (Required)
-      if (topicSelect.value === "") {
-        setFieldError(topicSelect, "Please select a reason for reaching out.");
-        isValid = false;
-      } else {
-        setFieldError(topicSelect, "");
-      }
-
-      // 5. Message (Required + Minimum length)
-      const msgVal = messageInput.value.trim();
-      if (msgVal === "") {
-        setFieldError(messageInput, "Please enter a message.");
-        isValid = false;
-      } else if (msgVal.length < 10) {
-        setFieldError(messageInput, "Please write at least 10 characters so I know how I can help.");
-        isValid = false;
-      } else {
-        setFieldError(messageInput, "");
-      }
-
-      return isValid;
-    }
-
-    // Bonus: Fetch public GitHub user data using fetch() with response.ok and .catch()
-    function submitAndFetchGitHub(senderName, topic, ghUsername) {
-      resultBox.className = "result-box visible";
-      resultBox.textContent = "Validating message and looking up GitHub profile...";
-
-      fetch(`https://api.github.com/users/${encodeURIComponent(ghUsername)}`)
-        .then((response) => {
-          if (!response.ok) {
-            if (response.status === 404) {
-              throw new Error(`GitHub user "@${ghUsername}" was not found.`);
-            }
-            throw new Error(`GitHub API error (Status: ${response.status}).`);
-          }
-          return response.json();
-        })
-        .then((user) => {
-          resultBox.innerHTML = `
-            <strong>Message Received, ${senderName}!</strong><br />
-            Thanks for reaching out about <strong>${topic}</strong>. I'll reply to your email soon.
-            <div class="gh-profile">
-              <img src="${user.avatar_url}" alt="${user.login}'s GitHub avatar" />
-              <div>
-                <strong>${user.name || user.login}</strong> (@${user.login})<br />
-                <span>Public Repos: ${user.public_repos} &bull; Followers: ${user.followers}</span><br />
-                <a href="${user.html_url}" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">
-                  View GitHub Profile &rarr;
-                </a>
-              </div>
-            </div>
-          `;
-        })
-        .catch((error) => {
-          resultBox.className = "result-box visible api-error";
-          resultBox.innerHTML = `
-            <strong>Message Saved, ${senderName}!</strong><br />
-            However, we couldn't load the GitHub preview: ${error.message}
-          `;
-        });
-    }
-
-    // Intercept form submit
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      resultBox.classList.remove("visible");
-
-      if (validateContactForm()) {
-        submitAndFetchGitHub(
-          nameInput.value.trim(),
-          topicSelect.value,
-          githubInput.value.trim()
-        );
-      } else {
-        const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
-        if (firstInvalid) firstInvalid.focus();
-      }
-    });
-  </script>
-</body>
-</html>
+      transition: border-color 0
