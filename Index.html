@@ -1,0 +1,802 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra Hanes — IT Student &amp; Web Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --error: #f87171;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 1rem;
+      background: var(--primary);
+      color: var(--bg);
+      padding: 0.5rem 1rem;
+      font-weight: 700;
+      border-radius: 0 0 6px 6px;
+      text-decoration: none;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin: 0 0 0.75rem;
+      color: var(--primary);
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    /* Hero & About Me */
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--primary);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.7rem 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .tag-list li {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .card-footer {
+      margin-top: 1.25rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .card-link:hover,
+    .card-link:focus {
+      text-decoration: underline;
+    }
+
+    /* Contact Form */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 640px;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .required-star {
+      color: var(--error);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      font-size: 1rem;
+      font-family: inherit;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"],
+    textarea[aria-invalid="true"] {
+      border-color: var(--error);
+    }
+
+    .error-msg {
+      display: block;
+      color: var(--error);
+      font-size: 0.875rem;
+      min-height: 1.25rem;
+      margin-top: 0.35rem;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--bg);
+      background-color: var(--primary);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* API Status & Confirmation Box */
+    .result-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 8px;
+      background-color: var(--surface);
+      border-left: 4px solid var(--success);
+      display: none;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .result-box.api-error {
+      border-left-color: var(--error);
+    }
+
+    .gh-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .gh-card img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav aria-label="Main Navigation">
+      <a href="#about" class="brand">&lt;SierraHanes /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">GitHub &amp; Codespaces</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: ABOUT ME -->
+    <section id="about" aria-labelledby="about-heading">
+      <span class="badge">College Student &bull; IT Associate Degree Candidate</span>
+      <h1 id="about-heading">Hi, I'm Sierra. I'm building my foundation in Information Technology &amp; Web Development.</h1>
+      <p>
+        I'm a college student currently working toward my Associate degree in Information Technology.
+        Through my coursework and hands-on labs, I focus on building accessible websites, troubleshooting
+        technical systems, and managing code cleanly using <strong>GitHub</strong> and
+        <strong>GitHub Codespaces</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View My Projects</a>
+        <a href="https://github.com/Sierra-Hanes" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Visit My GitHub Profile &rarr;
+        </a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Education &amp; Development Workflow</h3>
+            <p>
+              As an IT Associate student, I combine classroom fundamentals with cloud-based workflows—using
+              GitHub repositories for version control and GitHub Codespaces to write, test, and debug
+              code from anywhere.
+            </p>
+          </div>
+          <ul class="tag-list">
+            <li>IT Associate Program</li>
+            <li>GitHub Codespaces</li>
+            <li>Git &amp; Version Control</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Core Technical Skills</h3>
+            <p>
+              Focused on web accessibility, semantic HTML structure, responsive CSS layouts,
+              client-side JavaScript validation, and working with REST APIs.
+            </p>
+          </div>
+          <ul class="tag-list">
+            <li>HTML5 &amp; ARIA</li>
+            <li>CSS3 Grid &amp; Flexbox</li>
+            <li>JavaScript (ES6+)</li>
+            <li>Fetch API &amp; JSON</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GITHUB & CODESPACES WORK -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">My Work: GitHub &amp; Codespaces</h2>
+      <p>Projects built in GitHub Codespaces alongside live repositories fetched from my GitHub account.</p>
+
+      <div class="grid-2" id="projects-grid">
+        <!-- Featured Project 1 -->
+        <article class="card">
+          <div>
+            <h3>Accessible Portfolio &amp; Contact Form</h3>
+            <p>
+              Built in GitHub Codespaces with semantic HTML5 labels, custom DOM form validation,
+              automatic error clearing on input, and live GitHub REST API integration.
+            </p>
+            <ul class="tag-list">
+              <li>Codespaces</li>
+              <li>ARIA Accessibility</li>
+              <li>JavaScript Fetch</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="https://github.com/Sierra-Hanes" target="_blank" rel="noopener noreferrer" class="card-link">
+              View on GitHub &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Featured Project 2 -->
+        <article class="card">
+          <div>
+            <h3>IT Coursework &amp; Codespaces Labs</h3>
+            <p>
+              Hands-on coding exercises and web development assignments created, tested, and committed
+              using GitHub Codespaces cloud environments.
+            </p>
+            <ul class="tag-list">
+              <li>HTML &amp; CSS</li>
+              <li>DOM Manipulation</li>
+              <li>GitHub</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <a href="https://github.com/Sierra-Hanes?tab=repositories" target="_blank" rel="noopener noreferrer" class="card-link">
+              Browse All Repositories &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ACCESSIBLE CONTACT FORM -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get in Touch</h2>
+      <p>
+        Have a question, project idea, or feedback on my work? Fill out the form below. Include your
+        GitHub username to attach your live GitHub profile card via the public GitHub API!
+      </p>
+
+      <div class="contact-layout">
+        <form id="contact-form" novalidate>
+          <!-- Field 1: Full Name (text) -->
+          <div class="form-group">
+            <label for="full-name">Full Name <span class="required-star" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="full-name"
+              name="fullName"
+              autocomplete="name"
+              placeholder="e.g., Jordan Taylor"
+              aria-describedby="full-name-error"
+              required
+            />
+            <span id="full-name-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <!-- Field 2: Email Address (email) -->
+          <div class="form-group">
+            <label for="email-address">Email Address <span class="required-star" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="email-address"
+              name="email"
+              autocomplete="email"
+              placeholder="e.g., jordan@example.com"
+              aria-describedby="email-address-error"
+              required
+            />
+            <span id="email-address-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <!-- Field 3: GitHub Username (text) -->
+          <div class="form-group">
+            <label for="github-user">GitHub Username <span class="required-star" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="github-user"
+              name="githubUser"
+              placeholder="e.g., Sierra-Hanes"
+              aria-describedby="github-user-error"
+              required
+            />
+            <span id="github-user-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <!-- Field 4: Topic (select) -->
+          <div class="form-group">
+            <label for="contact-topic">Inquiry Topic <span class="required-star" aria-hidden="true">*</span></label>
+            <select
+              id="contact-topic"
+              name="topic"
+              aria-describedby="contact-topic-error"
+              required
+            >
+              <option value="">-- Choose a topic --</option>
+              <option value="Project Collaboration">Project Collaboration</option>
+              <option value="Codespaces / GitHub Feedback">Codespaces / GitHub Feedback</option>
+              <option value="Internship or IT Opportunity">Internship or IT Opportunity</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+            <span id="contact-topic-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <!-- Field 5: Message (textarea) -->
+          <div class="form-group">
+            <label for="message-body">Message <span class="required-star" aria-hidden="true">*</span></label>
+            <textarea
+              id="message-body"
+              name="message"
+              rows="4"
+              placeholder="Write your message here (minimum 10 characters)..."
+              aria-describedby="message-body-error"
+              required
+            ></textarea>
+            <span id="message-body-error" class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <button type="submit">Send Message &amp; Load GitHub Profile</button>
+        </form>
+
+        <!-- DOM Confirmation + Public API Response -->
+        <div id="form-feedback" class="result-box" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Sierra Hanes in GitHub Codespaces &bull;
+    <a href="https://github.com/Sierra-Hanes" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">
+      github.com/Sierra-Hanes
+    </a>
+    &bull; &copy; 2026
+  </footer>
+
+  <script>
+    const PORTFOLIO_GITHUB_USERNAME = "Sierra-Hanes";
+
+    // =========================================================================
+    // FORM ELEMENTS & ACCESSIBLE VALIDATION LOGIC
+    // =========================================================================
+    const contactForm = document.getElementById("contact-form");
+    const nameInput = document.getElementById("full-name");
+    const emailInput = document.getElementById("email-address");
+    const githubInput = document.getElementById("github-user");
+    const topicSelect = document.getElementById("contact-topic");
+    const messageInput = document.getElementById("message-body");
+    const feedbackBox = document.getElementById("form-feedback");
+
+    // Display or clear error message in the DOM and update aria-invalid
+    function setFieldError(inputEl, message) {
+      const errorEl = document.getElementById(`${inputEl.id}-error`);
+      errorEl.textContent = message;
+      inputEl.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    // Automatically clear errors when the user starts typing/correcting
+    [nameInput, emailInput, githubInput, messageInput].forEach((inputEl) => {
+      inputEl.addEventListener("input", () => {
+        if (inputEl.getAttribute("aria-invalid") === "true") {
+          setFieldError(inputEl, "");
+        }
+      });
+    });
+
+    topicSelect.addEventListener("change", () => {
+      if (topicSelect.getAttribute("aria-invalid") === "true") {
+        setFieldError(topicSelect, "");
+      }
+    });
+
+    // Validate all required fields and formats
+    function validateForm() {
+      let isValid = true;
+
+      // 1. Full Name: Empty check
+      if (nameInput.value.trim() === "") {
+        setFieldError(nameInput, "Full name is required.");
+        isValid = false;
+      } else {
+        setFieldError(nameInput, "");
+      }
+
+      // 2. Email: Empty + Format check (must contain @ and valid domain)
+      const emailVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailVal === "") {
+        setFieldError(emailInput, "Email address is required.");
+        isValid = false;
+      } else if (!emailRegex.test(emailVal)) {
+        setFieldError(emailInput, "Please enter a valid email address containing '@' (e.g., user@example.com).");
+        isValid = false;
+      } else {
+        setFieldError(emailInput, "");
+      }
+
+      // 3. GitHub Username: Empty + Format check
+      const ghVal = githubInput.value.trim();
+      const ghRegex = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+      if (ghVal === "") {
+        setFieldError(githubInput, "GitHub username is required.");
+        isValid = false;
+      } else if (!ghRegex.test(ghVal)) {
+        setFieldError(githubInput, "Enter a valid GitHub username (letters, numbers, and single hyphens only).");
+        isValid = false;
+      } else {
+        setFieldError(githubInput, "");
+      }
+
+      // 4. Topic: Empty check
+      if (topicSelect.value === "") {
+        setFieldError(topicSelect, "Please select an inquiry topic.");
+        isValid = false;
+      } else {
+        setFieldError(topicSelect, "");
+      }
+
+      // 5. Message: Empty + Minimum length check
+      const msgVal = messageInput.value.trim();
+      if (msgVal === "") {
+        setFieldError(messageInput, "Please enter a message.");
+        isValid = false;
+      } else if (msgVal.length < 10) {
+        setFieldError(messageInput, "Message must be at least 10 characters long.");
+        isValid = false;
+      } else {
+        setFieldError(messageInput, "");
+      }
+
+      return isValid;
+    }
+
+    // =========================================================================
+    // BONUS: PUBLIC API FETCH (GitHub Users REST API with response.ok & .catch)
+    // =========================================================================
+    function handleContactSubmit(senderName, topic, ghUsername) {
+      feedbackBox.className = "result-box visible";
+      feedbackBox.textContent = "Sending message and fetching GitHub profile...";
+
+      fetch(`https://api.github.com/users/${encodeURIComponent(ghUsername)}`)
+        .then((response) => {
+          if (!response.ok) {
+            if (response.status === 404) {
+              throw new Error(`GitHub user "@${ghUsername}" was not found.`);
+            }
+            throw new Error(`GitHub API responded with status ${response.status}.`);
+          }
+          return response.json();
+        })
+        .then((userData) => {
+          feedbackBox.innerHTML = `
+            <strong>Message Sent, ${senderName}!</strong><br />
+            Thanks for contacting Sierra regarding <strong>${topic}</strong>.
+            <div class="gh-card">
+              <img src="${userData.avatar_url}" alt="${userData.login}'s GitHub avatar" />
+              <div>
+                <strong>${userData.name || userData.login}</strong> (@${userData.login})<br />
+                <span>Public Repositories: ${userData.public_repos} &bull; Followers: ${userData.followers}</span><br />
+                <a href="${userData.html_url}" target="_blank" rel="noopener noreferrer" class="card-link">
+                  Open GitHub Profile &rarr;
+                </a>
+              </div>
+            </div>
+          `;
+          contactForm.reset();
+        })
+        .catch((error) => {
+          feedbackBox.className = "result-box visible api-error";
+          feedbackBox.innerHTML = `
+            <strong>Message Received, ${senderName}!</strong><br />
+            Note: Could not load GitHub profile preview (${error.message}).
+          `;
+        });
+    }
+
+    // Intercept form submission
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      feedbackBox.classList.remove("visible");
+
+      if (validateForm()) {
+        handleContactSubmit(
+          nameInput.value.trim(),
+          topicSelect.value,
+          githubInput.value.trim()
+        );
+      } else {
+        const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+      }
+    });
+
+    // =========================================================================
+    // LIVE GITHUB REPOSITORIES LOADER FOR SIERRA-HANES
+    // =========================================================================
+    function loadPortfolioRepos() {
+      const projectsGrid = document.getElementById("projects-grid");
+
+      fetch(`https://api.github.com/users/${encodeURIComponent(PORTFOLIO_GITHUB_USERNAME)}/repos?sort=updated&per_page=2`)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Status ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((repos) => {
+          if (!Array.isArray(repos) || repos.length === 0) return;
+
+          repos.forEach((repo) => {
+            const card = document.createElement("article");
+            card.className = "card";
+            card.innerHTML = `
+              <div>
+                <h3>${repo.name}</h3>
+                <p>${repo.description || "Public repository from Sierra-Hanes on GitHub."}</p>
+                <ul class="tag-list">
+                  <li>${repo.language || "Web"}</li>
+                  <li>Stars: ${repo.stargazers_count}</li>
+                  <li>Live GitHub Repo</li>
+                </ul>
+              </div>
+              <div class="card-footer">
+                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="card-link">
+                  Inspect Repo on GitHub &rarr;
+                </a>
+              </div>
+            `;
+            projectsGrid.appendChild(card);
+          });
+        })
+        .catch(() => {
+          // Keeps static Codespaces project cards if offline or rate-limited
+        });
+    }
+
+    loadPortfolioRepos();
+  </script>
+</body>
+</html>
